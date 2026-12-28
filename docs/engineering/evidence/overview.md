@@ -4,10 +4,11 @@
 
 This repository hosts the proposed shared public-place/content architecture and reuses ValGuide’s existing QR and short-link substrate. It is a research and requirements deposit, not a claim that menu ordering or POS integrations are implemented.
 
-## Evidence artefacts
+## Evidence and implementation
 
-- [Complete evidence archive](./PlaceAtlas-M3-Evidence-P01.zip) — source register, requirements, architecture, claims, test plan/results, append-only event log, JSON registries, SHA-256 manifest, verifier, Mermaid sources, SVG and PNG diagrams.
-- Existing implementation: [QR code package](../../../../packages/core/features/qrcodes/README.md), [short-link schema](../../../../packages/core/features/links/schema.ts), [short-link redirect](../../../../apps/links/src/routes/s.$code.tsx).
+The [P01 archive](./PlaceAtlas-M3-Evidence-P01.zip) is incomplete. The file at revision `4fd8e80` contains 10,809 bytes and lacks the ZIP central directory trailer. Keep the original file for comparison.
+
+The [QR code package](../../../packages/core/features/qrcodes/README.md), [short-link schema](../../../packages/core/features/links/schema.ts) and [redirect handler](../../../apps/links/src/routes/s.$code.tsx) can be reviewed directly.
 
 ## Verified facts from this repository
 
@@ -15,15 +16,13 @@ ValGuide already has QR rendering/export, organization → tour → stop brandin
 
 ## Validation status
 
-The evidence-pack integrity test passes locally. Full ValGuide CI, application tests, physical device scans, accessibility audits and POS sandbox tests are separate gates and are not marked as passed. The repository declares Node `>=24`; the standalone evidence verifier ran under Node `v22.16.0`.
-
-## Reproduce the evidence check
+The original local result cannot establish the integrity of the committed bytes. To check the ZIP directory without extracting files or executing archive contents, run this from the repository root.
 
 ```sh
-unzip -o docs/engineering/evidence/PlaceAtlas-M3-Evidence-P01.zip -d .
-cd docs/engineering/evidence
-node --test tooling/verify-evidence.test.mjs
+python3 -m zipfile -l docs/engineering/evidence/PlaceAtlas-M3-Evidence-P01.zip
 ```
+
+This command fails on the P01 file. Before using a replacement, verify its length and SHA-256 against the original source record and review its contents in isolation. Full ValGuide CI, application tests, device scans, accessibility audits and POS sandbox tests remain separate checks.
 
 ## Evidence rules
 
