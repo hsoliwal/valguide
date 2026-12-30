@@ -16,6 +16,8 @@ ValGuide already has QR rendering/export, organization → tour → stop brandin
 
 ## Validation status
 
+The committed ZIP blob is identical in #1 and the proposed correction. Its first three local entries (`README.md`, `architecture.md` and `claims.json`) pass their stored CRC checks. The fourth entry, `claims.md`, has lengths that disagree with its deflate stream. The missing central directory keeps the complete evidence pack unverified.
+
 The original local result cannot establish the integrity of the committed bytes. To check the ZIP directory without extracting files or executing archive contents, run this from the repository root.
 
 ```sh
