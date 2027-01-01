@@ -1,4 +1,12 @@
 {
   "title": "Engineering",
-  "pages": ["overview", "architecture", "content-model", "patterns", "features", "reference"]
+  "pages": [
+    "overview",
+    "architecture",
+    "content-model",
+    "patterns",
+    "features",
+    "reference",
+    "evidence"
+  ]
 }
